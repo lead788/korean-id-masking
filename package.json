@@ -1,0 +1,56 @@
+{
+  "name": "korean-id-masking",
+  "version": "1.0.0",
+  "description": "신분증 이미지를 판독하고 주민번호를 가리는 Node.js 라이브러리 | Read Korean ID document images and mask the resident number.",
+  "keywords": [
+    "korean",
+    "korea",
+    "id-masking",
+    "mask-id",
+    "ocr",
+    "id-card",
+    "driver-license",
+    "passport",
+    "신분증마스킹",
+    "주민번호가리기",
+    "신분증판독",
+    "운전면허증",
+    "여권",
+    "외국인등록증",
+    "apick"
+  ],
+  "license": "MIT",
+  "author": "APICK (https://apick.app)",
+  "homepage": "https://apick.app/dev_guide/identity_document_id_card?utm_source=npm&utm_medium=lib&utm_campaign=korean-id-masking",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lead788/korean-id-masking.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lead788/korean-id-masking/issues"
+  },
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "sideEffects": false
+}
