@@ -66,6 +66,18 @@ test("maskPassport 은(는) 인증 헤더와 경로로 호출한다", async func
 	} finally { s.server.close(); }
 });
 
+test("maskRrn 은(는) 인증 헤더와 경로로 호출한다", async function () {
+	const s = await serve(function (req, res) { ok(res); });
+	try {
+		const result = await lib.maskRrn({"image":"sample-image","type":"sample-type"}, { apiKey: "KEY", baseUrl: s.base });
+		assert.strictEqual(result.api.success, true);
+		assert.strictEqual(s.seen[0].method, "POST");
+		assert.strictEqual(s.seen[0].url, "/rest/hide_rrn");
+		assert.strictEqual(s.seen[0].auth, "Bearer KEY");
+		assert.deepStrictEqual(s.seen[0].body, {"image":"sample-image","type":"sample-type"});
+	} finally { s.server.close(); }
+});
+
 test("test 옵션은 /test 경로를 호출한다", async function () {
 	const s = await serve(function (req, res) { ok(res); });
 	try {

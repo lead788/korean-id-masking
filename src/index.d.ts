@@ -47,11 +47,21 @@ export interface MaskPassportInput {
 /** 여권 판독·마스킹 */
 export function maskPassport(input: MaskPassportInput, options?: ApickOptions): Promise<ApickResponse>;
 
+export interface MaskRrnInput {
+	/** 주민등록번호가 들어 있는 이미지 파일 하나입니다. JPG·PNG 등 이미지만 받으며 PDF는 받지 않습니다. 50MB 이하입니다. */
+	image: Buffer | Uint8Array | Blob | { path: string };
+	/** 가림 방식입니다.1: 주민등록번호 13자리 전체를 가림2: 뒷자리 7자리를 가림3: 뒷자리 첫 숫자(성별 자리)만 남기고 나머지 6자리를 가림4: 주민등록번호는 3과 같이(뒷자리 첫 숫자만 남김) 가리고, 번호 뒤의 주소도 함께 가림1~4 외의 값은 입력 오류입니다. */
+	type: string;
+}
+/** 주민등록번호 마스킹 */
+export function maskRrn(input: MaskRrnInput, options?: ApickOptions): Promise<ApickResponse>;
+
 export interface ApickClient {
 	maskIdCard(input: MaskIdCardInput, options?: ApickOptions): Promise<ApickResponse>;
 	maskDriverLicense(input: MaskDriverLicenseInput, options?: ApickOptions): Promise<ApickResponse>;
 	maskResidenceCard(input: MaskResidenceCardInput, options?: ApickOptions): Promise<ApickResponse>;
 	maskPassport(input: MaskPassportInput, options?: ApickOptions): Promise<ApickResponse>;
+	maskRrn(input: MaskRrnInput, options?: ApickOptions): Promise<ApickResponse>;
 }
 export function createClient(defaults?: ApickOptions): ApickClient;
 declare const main: typeof maskIdCard;
