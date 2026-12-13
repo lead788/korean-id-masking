@@ -1,7 +1,7 @@
 {
   "name": "korean-id-masking",
-  "version": "1.0.3",
-  "description": "신분증 이미지를 판독하고 주민번호를 가리는 Node.js 라이브러리 | Read Korean ID document images and mask the resident number.",
+  "version": "1.0.4",
+  "description": "신분증 이미지를 판독하고 주민번호를 가리는 Node.js 라이브러리 | Read Korean ID document images and mask the resident number. | maskIdCard(), maskDriverLicense(), maskResidenceCard(), maskPassport() +1 | APICK REST API client",
   "keywords": [
     "korean",
     "korea",
